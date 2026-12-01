@@ -1,0 +1,24 @@
+{
+	"name": "event_trigger_upload",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "04_blob_to_json_event_trigger_example",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/inputcsv/blobs/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/e005fa5d-2b6b-4124-a373-c8b616401755/resourceGroups/rg-adf-test/providers/Microsoft.Storage/storageAccounts/stadlstestwus3",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

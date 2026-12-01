@@ -1,0 +1,16 @@
+{
+	"name": "test-adf-factorykal",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "westus2",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "f1010dde-f89a-44d0-860a-0aeec70eca71",
+		"tenantId": "1d9709b6-3f68-4ea7-9c0d-74befc61ed44"
+	}
+}
