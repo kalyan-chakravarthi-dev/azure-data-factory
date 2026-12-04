@@ -1,0 +1,17 @@
+{
+	"name": "ls_sql_ecommerce",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "sql-server-kal-test.database.windows.net",
+			"database": "sql-db-test",
+			"encrypt": "mandatory",
+			"trustServerCertificate": true,
+			"authenticationType": "SQL",
+			"userName": "admin_01",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDU1OUEyNkU4LTZBQTAtNDA0Ni05QkEwLUVDNUU3NjI5NkRGOV9mMmNlYjdkZC05OTE5LTQ0YzEtODI5Yy1jN2U0MmU1YjQ1Y2UiDQp9"
+		}
+	}
+}
