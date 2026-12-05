@@ -23,6 +23,14 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'AzureSqlDatabase1'"
 		},
+		"ls_adls_ecommerce_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_ecommerce'"
+		},
+		"ls_sql_ecommerce_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_sql_ecommerce'"
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://stadlstestwus3.dfs.core.windows.net/"
@@ -39,9 +47,33 @@
 			"type": "string",
 			"defaultValue": "admin_01"
 		},
+		"ls_adls_ecommerce_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://stadfcommercedevwus3.dfs.core.windows.net/"
+		},
+		"ls_sql_ecommerce_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sql-server-kal-test.database.windows.net"
+		},
+		"ls_sql_ecommerce_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-test"
+		},
+		"ls_sql_ecommerce_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "admin_01"
+		},
 		"event_trigger_upload_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e005fa5d-2b6b-4124-a373-c8b616401755/resourceGroups/rg-adf-test/providers/Microsoft.Storage/storageAccounts/stadlstestwus3"
+		},
+		"tr_blob_created_price_updates_properties_pl_04_event_driven_price_ingest_parameters_p_file_name": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"tr_blob_created_price_updates_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e005fa5d-2b6b-4124-a373-c8b616401755/resourceGroups/rg-adf-test/providers/Microsoft.Storage/storageAccounts/stadfcommercedevwus3"
 		},
 		"containerUri": {
 			"type": "string",
@@ -82,6 +114,12 @@
 					"AzureSqlDatabase1_password": {
 						"value": "[parameters('AzureSqlDatabase1_password')]"
 					},
+					"ls_adls_ecommerce_accountKey": {
+						"value": "[parameters('ls_adls_ecommerce_accountKey')]"
+					},
+					"ls_sql_ecommerce_password": {
+						"value": "[parameters('ls_sql_ecommerce_password')]"
+					},
 					"AzureDataLakeStorage1_properties_typeProperties_url": {
 						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
 					},
@@ -94,12 +132,50 @@
 					"AzureSqlDatabase1_properties_typeProperties_userName": {
 						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_userName')]"
 					},
-					"event_trigger_upload_properties_typeProperties_scope": {
-						"value": "[parameters('event_trigger_upload_properties_typeProperties_scope')]"
+					"ls_adls_ecommerce_properties_typeProperties_url": {
+						"value": "[parameters('ls_adls_ecommerce_properties_typeProperties_url')]"
+					},
+					"ls_sql_ecommerce_properties_typeProperties_server": {
+						"value": "[parameters('ls_sql_ecommerce_properties_typeProperties_server')]"
+					},
+					"ls_sql_ecommerce_properties_typeProperties_database": {
+						"value": "[parameters('ls_sql_ecommerce_properties_typeProperties_database')]"
+					},
+					"ls_sql_ecommerce_properties_typeProperties_userName": {
+						"value": "[parameters('ls_sql_ecommerce_properties_typeProperties_userName')]"
 					}
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "test-adf-factorykal_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"event_trigger_upload_properties_typeProperties_scope": {
+						"value": "[parameters('event_trigger_upload_properties_typeProperties_scope')]"
+					},
+					"tr_blob_created_price_updates_properties_pl_04_event_driven_price_ingest_parameters_p_file_name": {
+						"value": "[parameters('tr_blob_created_price_updates_properties_pl_04_event_driven_price_ingest_parameters_p_file_name')]"
+					},
+					"tr_blob_created_price_updates_properties_typeProperties_scope": {
+						"value": "[parameters('tr_blob_created_price_updates_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'test-adf-factorykal_ArmTemplate_0')]"
+			]
 		}
 	]
 }

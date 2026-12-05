@@ -17,6 +17,12 @@
 		"AzureSqlDatabase1_password": {
 			"value": ""
 		},
+		"ls_adls_ecommerce_accountKey": {
+			"value": ""
+		},
+		"ls_sql_ecommerce_password": {
+			"value": ""
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"value": "https://stadlstestwus3.dfs.core.windows.net/"
 		},
@@ -29,8 +35,26 @@
 		"AzureSqlDatabase1_properties_typeProperties_userName": {
 			"value": "admin_01"
 		},
+		"ls_adls_ecommerce_properties_typeProperties_url": {
+			"value": "https://stadfcommercedevwus3.dfs.core.windows.net/"
+		},
+		"ls_sql_ecommerce_properties_typeProperties_server": {
+			"value": "sql-server-kal-test.database.windows.net"
+		},
+		"ls_sql_ecommerce_properties_typeProperties_database": {
+			"value": "sql-db-test"
+		},
+		"ls_sql_ecommerce_properties_typeProperties_userName": {
+			"value": "admin_01"
+		},
 		"event_trigger_upload_properties_typeProperties_scope": {
 			"value": "/subscriptions/e005fa5d-2b6b-4124-a373-c8b616401755/resourceGroups/rg-adf-test/providers/Microsoft.Storage/storageAccounts/stadlstestwus3"
+		},
+		"tr_blob_created_price_updates_properties_pl_04_event_driven_price_ingest_parameters_p_file_name": {
+			"value": "@triggerBody().fileName"
+		},
+		"tr_blob_created_price_updates_properties_typeProperties_scope": {
+			"value": "/subscriptions/e005fa5d-2b6b-4124-a373-c8b616401755/resourceGroups/rg-adf-test/providers/Microsoft.Storage/storageAccounts/stadfcommercedevwus3"
 		},
 		"containerUri": {
 			"value": ""
