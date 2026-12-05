@@ -935,7 +935,10 @@
 								"type": "DatasetReference",
 								"parameters": {
 									"p_container": "incoming",
-									"p_folder_path": "''",
+									"p_folder_path": {
+										"value": "@string('')",
+										"type": "Expression"
+									},
 									"p_file_name": {
 										"value": "@pipeline().parameters.p_file_name",
 										"type": "Expression"
@@ -1044,7 +1047,10 @@
 											"type": "DatasetReference",
 											"parameters": {
 												"p_container": "incoming",
-												"p_folder_path": "''",
+												"p_folder_path": {
+													"value": "@string('')",
+													"type": "Expression"
+												},
 												"p_file_name": {
 													"value": "@pipeline().parameters.p_file_name",
 													"type": "Expression"
