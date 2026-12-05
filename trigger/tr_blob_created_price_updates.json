@@ -1,0 +1,28 @@
+{
+	"name": "tr_blob_created_price_updates",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_04_event_driven_price_ingest",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"p_file_name": "@triggerBody().fileName"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/incoming/blobs/",
+			"blobPathEndsWith": ".csv",
+			"ignoreEmptyBlobs": false,
+			"scope": "/subscriptions/e005fa5d-2b6b-4124-a373-c8b616401755/resourceGroups/rg-adf-test/providers/Microsoft.Storage/storageAccounts/stadfcommercedevwus3",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

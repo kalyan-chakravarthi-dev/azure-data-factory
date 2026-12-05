@@ -1,0 +1,94 @@
+{
+	"name": "pl_02_dynamic_single_table01",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_Dynamic_Table",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_sql_dynamic",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_schema": {
+								"value": "@pipeline().parameters.pl_schema",
+								"type": "Expression"
+							},
+							"p_table": {
+								"value": "@pipeline().parameters.pl_table",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_adls_dynamic01",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_container": "raw",
+							"p_folder_path": {
+								"value": "@concat('ecommerce/', pipeline().parameters.pl_table)",
+								"type": "Expression"
+							},
+							"p_file_name": {
+								"value": "@concat(toLower(pipeline().parameters.pl_table),'.csv')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"pl_schema": {
+				"type": "string",
+				"defaultValue": "dbo"
+			},
+			"pl_table": {
+				"type": "string",
+				"defaultValue": "Products"
+			}
+		},
+		"folder": {
+			"name": "Day2_Practice"
+		},
+		"annotations": []
+	}
+}
