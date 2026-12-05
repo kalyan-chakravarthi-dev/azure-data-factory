@@ -20,7 +20,10 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"p_container": "incoming",
-							"p_folder_path": "''",
+							"p_folder_path": {
+								"value": "@string('')",
+								"type": "Expression"
+							},
 							"p_file_name": {
 								"value": "@pipeline().parameters.p_file_name",
 								"type": "Expression"
@@ -33,6 +36,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
@@ -128,7 +132,10 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"p_container": "incoming",
-										"p_folder_path": "''",
+										"p_folder_path": {
+											"value": "@string('')",
+											"type": "Expression"
+										},
 										"p_file_name": {
 											"value": "@pipeline().parameters.p_file_name",
 											"type": "Expression"
